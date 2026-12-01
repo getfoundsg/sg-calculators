@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import Landed Cost & GST Calculator Singapore (9% GST) | SG Calculators</title>
+<meta name="description" content="Work out the true landed cost of goods imported into Singapore: CIF value, 9% import GST, duty, the S$400 air/post relief, and cost per unit.">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Import Landed Cost Calculator Singapore","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"SGD"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a href="../">SG Calculators</a></div></header>
+<main class="wrap">
+<h1>Import Landed Cost &amp; GST Calculator (Singapore)</h1>
+<p class="lead">What will your imported goods really cost once they reach you? Includes 9% import GST, duty and the S$400 air/post relief.</p>
+
+<div class="card">
+  <div class="row">
+    <div><label for="cost">Goods cost (supplier currency)</label><input id="cost" type="number" min="0" step="0.01" value="1200"></div>
+    <div><label for="fx">Exchange rate to SGD (1 unit = ? SGD)</label><input id="fx" type="number" min="0" step="0.0001" value="1.35"></div>
+  </div>
+  <div class="row">
+    <div><label for="freight">Freight to Singapore (S$)</label><input id="freight" type="number" min="0" step="0.01" value="180"></div>
+    <div><label for="ins">Insurance (S$, 0 if none)</label><input id="ins" type="number" min="0" step="0.01" value="20"></div>
+  </div>
+  <div class="row">
+    <div><label for="mode">How is it arriving?</label>
+      <select id="mode"><option value="air">Air or post / courier</option><option value="sea">Sea or land</option></select></div>
+    <div><label for="type">Type of goods</label>
+      <select id="type"><option value="normal">Most goods (no duty)</option><option value="dutiable">Liquor, tobacco, motor vehicle or petroleum (dutiable)</option></select></div>
+  </div>
+  <div class="row">
+    <div><label for="duty">Duty payable (S$) — dutiable goods only</label><input id="duty" type="number" min="0" step="0.01" value="0"></div>
+    <div><label for="comm">Commission &amp; incidental charges (S$)</label><input id="comm" type="number" min="0" step="0.01" value="0"></div>
+  </div>
+  <div class="row">
+    <div><label for="local">Local costs after arrival (S$) — declaring agent, delivery</label><input id="local" type="number" min="0" step="0.01" value="60"></div>
+    <div><label for="qty">Number of units</label><input id="qty" type="number" min="1" step="1" value="100"></div>
+  </div>
+  <label><input id="vendor" type="checkbox" style="width:auto"> The overseas seller already charged Singapore GST at checkout (GST-registered overseas vendor)</label>
+  <button id="go" type="button">Calculate</button>
+  <div id="out" aria-live="polite"></div>
+</div>
+
+<div class="cta"><strong>Looking for a supplier?</strong> We research and vet suppliers for small businesses — prices, minimum orders,
+certifications and red flags — with no hidden factory commissions. <a href="#">See our sourcing report service</a>.</div>
+
+<h2>How import GST is worked out</h2>
+<p>Singapore charges <strong>9% GST</strong> on the <strong>CIF value</strong> (cost + insurance + freight) <strong>plus</strong> any duty and
+commission or incidental charges. Duty itself only applies to four groups of goods: intoxicating liquors, tobacco products,
+motor vehicles, and petroleum products/biodiesel blends.</p>
+<h2>The S$400 relief</h2>
+<p>Goods arriving by <strong>air or post</strong> with a CIF value of <strong>S$400 or less</strong> are generally GST-free at the border
+(not for liquor or tobacco). Above S$400, GST is due on the <em>whole</em> value. There is no relief for sea or land imports.
+If an overseas seller is GST-registered, they charge GST at checkout on low-value goods instead.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Businesses need a UEN, an activated Customs account and a permit (filed via TradeNet or a declaring agent) for most imports.</li>
+<li>GST-registered businesses may be able to claim import GST back as input tax — check with IRAS.</li>
+<li>Exchange rates used by Customs may differ slightly from your bank's rate.</li>
+</ul>
+<p class="note">Sources: IRAS <a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/claiming-gst-(input-tax)/importing-of-goods" rel="nofollow">Importing of goods</a>,
+IRAS <a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/consumers/consumers-importing-goods-into-singapore" rel="nofollow">Consumers importing goods</a>,
+Singapore Customs <a href="https://www.customs.gov.sg/personal-shipment/buying-from-overseas/gst-on-low-value-goods/" rel="nofollow">GST on low-value goods</a> and
+<a href="https://customs.gov.sg/businesses/new-traders-and-registration-services/overview" rel="nofollow">new traders overview</a>. Last checked: 1 Dec 2026. Estimate only, not tax advice.</p>
+</main>
+<footer><div class="wrap"><a href="../">All calculators</a> · Estimates only · Some links may be affiliate links; we may earn a small commission at no cost to you.</div></footer>
+<script>
+const GST=0.09, RELIEF=400;
+const $=id=>document.getElementById(id), v=id=>+$(id).value||0;
+const money=n=>"S$"+n.toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});
+function landed({cost,fx,freight,ins,mode,type,duty,comm,local,qty,vendor}){
+  const goods=cost*fx, cif=goods+freight+ins;
+  const d= type==="dutiable" ? duty : 0;
+  let gst=0, reason;
+  if(vendor && type!=="dutiable" && cif<=RELIEF){ reason="GST already charged by the overseas seller at checkout"; }
+  else if(mode==="air" && type!=="dutiable" && cif<=RELIEF){ reason="Air/post import with CIF ≤ S$400 — GST relief applies"; }
+  else { gst=GST*(cif+d+comm); reason="9% GST on CIF + duty + charges"; }
+  const total=cif+d+comm+gst+local;
+  return {goods,cif,d,gst,reason,total,unit:total/Math.max(1,qty)};
+}
+function calc(){
+  const r=landed({cost:v("cost"),fx:v("fx"),freight:v("freight"),ins:v("ins"),mode:$("mode").value,type:$("type").value,
+    duty:v("duty"),comm:v("comm"),local:v("local"),qty:v("qty"),vendor:$("vendor").checked});
+  $("out").innerHTML=`<table class="res">
+   <tr><td>Goods value in SGD</td><td>${money(r.goods)}</td></tr>
+   <tr><td>CIF value (goods + insurance + freight)</td><td>${money(r.cif)}</td></tr>
+   <tr><td>Duty</td><td>${money(r.d)}</td></tr>
+   <tr><td>Import GST <span class="note">(${r.reason})</span></td><td>${money(r.gst)}</td></tr>
+   <tr class="big"><td>Total landed cost</td><td>${money(r.total)}</td></tr>
+   <tr><td>Landed cost per unit</td><td>${money(r.unit)}</td></tr></table>
+   ${$("type").value==="normal"&&v("duty")>0?'<p class="warn">Duty is ignored for non-dutiable goods.</p>':''}`;
+}
+$("go").addEventListener("click",calc); calc();
+if(typeof module!=="undefined") module.exports={landed};
+</script>
+</body>
+</html>

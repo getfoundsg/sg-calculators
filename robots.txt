@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://getfoundsg.github.io/sg-calculators/sitemap.xml

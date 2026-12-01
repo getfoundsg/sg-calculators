@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARF & COE Rebate Calculator Singapore (2026 rates) | SG Calculators</title>
+<meta name="description" content="Free PARF and COE rebate calculator for Singapore cars, updated for the Budget 2026 PARF changes. See your car's paper value in seconds.">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PARF & COE Rebate Calculator Singapore","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"SGD"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a href="../">SG Calculators</a></div></header>
+<main class="wrap">
+<h1>PARF &amp; COE Rebate Calculator (Singapore)</h1>
+<p class="lead">Estimate your car's PARF rebate, COE rebate and total "paper value" — updated for the Budget 2026 PARF changes.</p>
+
+<div class="card">
+  <label for="coe">When was the car's COE obtained?</label>
+  <select id="coe">
+    <option value="2026">From the 2nd Feb 2026 bidding exercise onwards</option>
+    <option value="2023" selected>2nd Feb 2023 – 1st Feb 2026 bidding</option>
+    <option value="old">Before the 2nd Feb 2023 bidding</option>
+  </select>
+  <div class="row">
+    <div><label for="reg">Registration date</label><input id="reg" type="date" value="2023-06-15"></div>
+    <div><label for="sale">Deregistration / sale date</label><input id="sale" type="date"></div>
+  </div>
+  <div class="row">
+    <div><label for="arf">ARF paid (S$, net)</label><input id="arf" type="number" min="0" inputmode="numeric" value="45000"></div>
+    <div><label for="qp">COE QP paid (S$)</label><input id="qp" type="number" min="0" inputmode="numeric" value="92000"></div>
+  </div>
+  <label for="exp">COE expiry date</label><input id="exp" type="date" value="2033-06-14">
+  <button id="go" type="button">Calculate</button>
+  <div id="out" aria-live="polite"></div>
+</div>
+
+<div class="cta"><strong>Selling your car?</strong> Selling directly to a buyer often gets you thousands more than a dealer.
+Our <a href="#">Singapore Car Seller Kit (S$19)</a> adds a dealer-vs-private comparison, listing template,
+buyer-screening replies and LTA's transfer checklist.</div>
+
+<h2>How the PARF rebate works</h2>
+<p>When you deregister a car within 10 years, LTA refunds a percentage of the Additional Registration Fee (ARF) you paid.
+The percentage falls as the car gets older. Budget 2026 cut the rates by 45 percentage points and halved the cap to S$30,000
+for cars with COEs from the 2nd February 2026 bidding exercise onwards.</p>
+<table class="res">
+<tr><td><strong>Car age</strong></td><td>COE from Feb 2026 (cap S$30k)</td></tr>
+<tr><td>Up to 5 years</td><td>30% (was 75%)</td></tr>
+<tr><td>5–6 years</td><td>25% (was 70%)</td></tr>
+<tr><td>6–7 years</td><td>20% (was 65%)</td></tr>
+<tr><td>7–8 years</td><td>15% (was 60%)</td></tr>
+<tr><td>8–9 years</td><td>10% (was 55%)</td></tr>
+<tr><td>9–10 years</td><td>5% (was 50%)</td></tr>
+<tr><td>Over 10 years</td><td>Nil</td></tr>
+</table>
+<p class="note">COEs from 2nd Feb 2023 to 1st Feb 2026 use the older rates with a S$60,000 cap; COEs before 2nd Feb 2023 have no cap.</p>
+
+<h2>How the COE rebate works</h2>
+<p>LTA refunds the unused part of your COE: <strong>QP paid × unused months ÷ 120</strong>. Unused months are counted as full
+months plus remaining days ÷ 30. LTA's own example: deregistering on 2 Jan 2013 with COE expiring 5 Jun 2015 gives 29.1 months.</p>
+
+<h2>Things to know</h2>
+<ul>
+<li>COE-renewed cars do not get a PARF rebate.</li>
+<li>Cars with VES/CEVS/OPC incentives use the <em>net</em> ARF paid.</li>
+<li>Rebates must be used within 12 months of deregistration.</li>
+<li>LTA decides the final amount — check your figures on OneMotoring.</li>
+</ul>
+<p class="note">Source: LTA OneMotoring, <a href="https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/rebates/parf-coe-rebate.html" rel="nofollow">PARF &amp; COE Rebate</a> (page updated 12 Feb 2026). Rates last checked: 1 Dec 2026.
+This is an estimate for planning only, not financial advice.</p>
+</main>
+<footer><div class="wrap"><a href="../">All calculators</a> · Estimates only · Some links may be affiliate links; we may earn a small commission at no cost to you.</div></footer>
+<script>
+const RATES={ "2026":{r:[.30,.25,.20,.15,.10,.05],cap:30000}, "2023":{r:[.75,.70,.65,.60,.55,.50],cap:60000}, "old":{r:[.75,.70,.65,.60,.55,.50],cap:Infinity} };
+const $=id=>document.getElementById(id);
+$("sale").valueAsDate=new Date();
+const money=n=>"S$"+Math.round(n).toLocaleString("en-SG");
+function addMonths(d,m){const x=new Date(d);const day=x.getDate();x.setMonth(x.getMonth()+m);if(x.getDate()<day)x.setDate(0);return x}
+function monthsBetween(a,b){ // LTA: full months + remaining days/30
+  if(b<=a) return 0; let m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());
+  if(addMonths(a,m)>b) m--; const days=(b-addMonths(a,m))/864e5; return Math.round((m+days/30)*10)/10;
+}
+function calc(){
+  const reg=new Date($("reg").value), sale=new Date($("sale").value), exp=new Date($("exp").value);
+  const arf=+$("arf").value||0, qp=+$("qp").value||0, s=RATES[$("coe").value];
+  if(isNaN(reg)||isNaN(sale)||isNaN(exp)){$("out").innerHTML='<p class="warn">Please fill in all dates.</p>';return}
+  const age=(sale-reg)/(365.25*864e5);
+  const rate= age>10||age<0 ? 0 : s.r[Math.max(0,Math.ceil(age)-5)];
+  const parf=Math.min(arf*rate,s.cap);
+  const months=monthsBetween(sale,exp);
+  const coe=Math.floor(qp*months/120);
+  $("out").innerHTML=`<table class="res">
+   <tr><td>Car age at deregistration</td><td>${age.toFixed(2)} years</td></tr>
+   <tr><td>PARF rate</td><td>${Math.round(rate*100)}%</td></tr>
+   <tr><td>PARF rebate</td><td>${money(parf)}${parf===s.cap?" (capped)":""}</td></tr>
+   <tr><td>Unused COE</td><td>${months.toFixed(1)} months</td></tr>
+   <tr><td>COE rebate</td><td>${money(coe)}</td></tr>
+   <tr class="big"><td>Paper value (PARF + COE)</td><td>${money(parf+coe)}</td></tr></table>
+   ${Math.abs(age-Math.round(age))<0.02?'<p class="warn">Your car is very close to an age band boundary — check the exact rate on OneMotoring.</p>':''}
+   <p class="note">Don't accept less than the paper value for your car — it's roughly what it's worth even if scrapped.</p>`;
+}
+$("go").addEventListener("click",calc); calc();
+</script>
+</body>
+</html>

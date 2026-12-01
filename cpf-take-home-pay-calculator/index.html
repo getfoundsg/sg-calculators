@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPF Take-Home Pay Calculator Singapore (2026 rates) | SG Calculators</title>
+<meta name="description" content="Free Singapore take-home pay calculator. See your CPF deductions, employer CPF and net salary using the 2026 CPF rates and S$8,000 wage ceiling.">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CPF Take-Home Pay Calculator Singapore","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"SGD"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a href="../">SG Calculators</a></div></header>
+<main class="wrap">
+<h1>CPF Take-Home Pay Calculator (Singapore)</h1>
+<p class="lead">See how much of your monthly salary goes to CPF and what lands in your bank account — using the 2026 CPF rates.</p>
+
+<div class="card">
+  <div class="row">
+    <div><label for="wage">Monthly basic salary (S$)</label><input id="wage" type="number" min="0" inputmode="numeric" value="4500"></div>
+    <div><label for="age">Your age group</label>
+      <select id="age">
+        <option value="0">55 and below</option>
+        <option value="1">Above 55 to 60</option>
+        <option value="2">Above 60 to 65</option>
+        <option value="3">Above 65 to 70</option>
+        <option value="4">Above 70</option>
+      </select></div>
+  </div>
+  <button id="go" type="button">Calculate</button>
+  <div id="out" aria-live="polite"></div>
+</div>
+
+<h2>2026 CPF contribution rates (monthly wages above S$750)</h2>
+<table class="res">
+<tr><td><strong>Age</strong></td><td>Employee / Employer / Total</td></tr>
+<tr><td>55 and below</td><td>20% / 17% / 37%</td></tr>
+<tr><td>Above 55 to 60</td><td>18% / 16% / 34%</td></tr>
+<tr><td>Above 60 to 65</td><td>12.5% / 12.5% / 25%</td></tr>
+<tr><td>Above 65 to 70</td><td>7.5% / 9% / 16.5%</td></tr>
+<tr><td>Above 70</td><td>5% / 7.5% / 12.5%</td></tr>
+</table>
+<p class="note">CPF is only charged on ordinary wages up to the <strong>S$8,000 monthly ceiling</strong> (2026). Rates for ages 55–65 and the wage ceiling change again on 1 January 2027 — this page will be updated.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>This applies to Singapore Citizens and 3rd-year-onwards Permanent Residents.</li>
+<li>Monthly wages of S$750 or less use lower, phased-in rates — this calculator doesn't cover them.</li>
+<li>Your payslip may also show a self-help group donation (CDAC, MBMF, SINDA or ECF), which isn't included here.</li>
+<li>Bonuses (additional wages) are subject to the S$102,000 annual wage ceiling.</li>
+</ul>
+<p class="note">Source: CPF Board, <a href="https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay" rel="nofollow">How much CPF contributions to pay</a> and
+<a href="https://www.cpf.gov.sg/service/article/what-is-the-ordinary-wage-ow-ceiling" rel="nofollow">Ordinary Wage ceiling</a>. Rates last checked: 1 Dec 2026. Estimate only, not financial advice.</p>
+</main>
+<footer><div class="wrap"><a href="../">All calculators</a> · Estimates only · Some links may be affiliate links; we may earn a small commission at no cost to you.</div></footer>
+<script>
+const OW_CEILING=8000; // 2026
+const R=[{e:.20,r:.17,t:.37},{e:.18,r:.16,t:.34},{e:.125,r:.125,t:.25},{e:.075,r:.09,t:.165},{e:.05,r:.075,t:.125}];
+const $=id=>document.getElementById(id);
+const money=n=>"S$"+n.toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+  const w=+$("wage").value||0, rt=R[+$("age").value];
+  if(w<=750){$("out").innerHTML='<p class="warn">For monthly wages of S$750 or less, CPF uses phased-in rates. Please use the CPF Board\'s contribution calculator.</p>';return}
+  const ow=Math.min(w,OW_CEILING);
+  const total=Math.round(ow*rt.t);         // CPF: total contribution rounded to nearest dollar
+  const emp=Math.floor(ow*rt.e);           // employee share rounded down to the dollar
+  const er=total-emp;
+  $("out").innerHTML=`<table class="res">
+   <tr><td>Salary counted for CPF</td><td>${money(ow)}${w>OW_CEILING?" (capped)":""}</td></tr>
+   <tr><td>Your CPF (deducted)</td><td>− ${money(emp)}</td></tr>
+   <tr class="big"><td>Take-home pay</td><td>${money(w-emp)}</td></tr>
+   <tr><td>Employer CPF (on top of salary)</td><td>${money(er)}</td></tr>
+   <tr><td>Total going into your CPF</td><td>${money(total)}</td></tr></table>
+   <p class="note">Before any self-help group donation or other payroll deductions.</p>`;
+}
+$("go").addEventListener("click",calc); calc();
+</script>
+</body>
+</html>
