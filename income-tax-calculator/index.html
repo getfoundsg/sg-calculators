@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singapore Income Tax Calculator YA 2027 (2026 income) | SG Calculators</title>
+<meta name="description" content="Estimate your Singapore income tax for YA 2027 from your monthly salary and bonus. Resident tax rates, earned income relief, CPF relief, donations, the S$80,000 relief cap and non-resident rates.">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Singapore Income Tax Calculator (YA 2027)","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"SGD"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a href="../">SG Calculators</a></div></header>
+<main class="wrap">
+<h1>Singapore Income Tax Calculator (YA 2027)</h1>
+<p class="lead">Estimate the income tax you will pay in 2027 on what you earned in 2026. Start from your monthly salary and bonus; CPF relief and earned income relief are worked out for you.</p>
+
+<div class="card">
+  <div class="row">
+    <div><label for="res">Your tax status for 2026</label>
+      <select id="res">
+        <option value="r">Tax resident (Singapore Citizen or PR living here, or a foreigner here at least 183 days in 2026)</option>
+        <option value="n">Non-resident (foreigner here fewer than 183 days in 2026)</option>
+      </select></div>
+    <div><label for="age">Your age on 31 Dec 2026</label><input id="age" type="number" min="15" max="120" step="1" inputmode="numeric" value="30"></div>
+  </div>
+  <div class="row">
+    <div><label for="sal">Monthly salary (S$, before CPF)</label><input id="sal" type="number" min="0" step="0.01" inputmode="decimal" value="5000"></div>
+    <div><label for="mths">Months you were paid this salary in 2026</label><input id="mths" type="number" min="0" max="12" step="1" inputmode="numeric" value="12"></div>
+  </div>
+  <div class="row">
+    <div><label for="bonus">Bonus and other one-off pay in 2026 (S$)</label><input id="bonus" type="number" min="0" step="0.01" inputmode="decimal" value="10000"></div>
+    <div><label for="other">Other taxable income not from a job (S$, e.g. net rent)</label><input id="other" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+  </div>
+  <div class="row">
+    <div><label for="cpfmode">Your CPF</label>
+      <select id="cpfmode">
+        <option value="auto">Work it out for me (Singapore Citizen, or PR from 3rd year)</option>
+        <option value="none">I don't pay CPF</option>
+        <option value="own">I'll type my own CPF amount</option>
+      </select></div>
+    <div><label for="cpf">My employee CPF in 2026 (S$), if typing my own</label><input id="cpf" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+  </div>
+  <div class="row">
+    <div><label for="rel">Other reliefs you qualify for (S$)</label><input id="rel" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+    <div><label for="don">Donations to approved charities (IPCs) in 2026 (S$)</label><input id="don" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+  </div>
+  <p class="note">Other reliefs include NSman, Parent, Qualifying Child, Working Mother's Child, Spouse, Life Insurance, SRS and CPF Cash Top-up Relief.
+  Not sure which apply? Try IRAS's <a href="https://www.iras.gov.sg/taxes/individual-income-tax/employees/deductions-for-individuals/personal-reliefs-and-tax-rebates/relief-checker" rel="nofollow">relief checker</a>.
+  Course Fees Relief no longer exists (lapsed from YA 2026).</p>
+  <button id="go" type="button">Calculate</button>
+  <div id="out" aria-live="polite"></div>
+</div>
+
+<p>Want to see your monthly take-home pay as well? Try the <a href="../cpf-take-home-pay-calculator/">CPF Take-Home Pay Calculator</a>.</p>
+
+<h2>How Singapore income tax is worked out</h2>
+<p>Income you earn in 2026 is taxed in 2027. IRAS calls this <strong>Year of Assessment (YA) 2027</strong>. For a tax resident it goes in four steps:</p>
+<ol>
+<li><strong>Total income</strong>: your salary, bonus and any other taxable income for 2026.</li>
+<li>Minus <strong>donations</strong>: qualifying donations to approved charities (IPCs) are deducted at 2.5 times the amount you gave. This gives your <em>assessable income</em>.</li>
+<li>Minus <strong>reliefs</strong>, up to S$80,000 in total. This gives your <em>chargeable income</em>.</li>
+<li>The <strong>tax rates</strong> below are applied to chargeable income, one band at a time. Only the part of your income inside a band pays that band's rate.</li>
+</ol>
+
+<h2>Resident tax rates (YA 2024 onwards, so also YA 2027)</h2>
+<table class="res">
+<tr><td><strong>Chargeable income</strong></td><td>Rate · tax on all income up to the top of the band</td></tr>
+<tr><td>First S$20,000</td><td>0% · S$0</td></tr>
+<tr><td>S$20,001 – S$30,000</td><td>2% · S$200</td></tr>
+<tr><td>S$30,001 – S$40,000</td><td>3.5% · S$550</td></tr>
+<tr><td>S$40,001 – S$80,000</td><td>7% · S$3,350</td></tr>
+<tr><td>S$80,001 – S$120,000</td><td>11.5% · S$7,950</td></tr>
+<tr><td>S$120,001 – S$160,000</td><td>15% · S$13,950</td></tr>
+<tr><td>S$160,001 – S$200,000</td><td>18% · S$21,150</td></tr>
+<tr><td>S$200,001 – S$240,000</td><td>19% · S$28,750</td></tr>
+<tr><td>S$240,001 – S$280,000</td><td>19.5% · S$36,550</td></tr>
+<tr><td>S$280,001 – S$320,000</td><td>20% · S$44,550</td></tr>
+<tr><td>S$320,001 – S$500,000</td><td>22% · S$84,150</td></tr>
+<tr><td>S$500,001 – S$1,000,000</td><td>23% · S$199,150</td></tr>
+<tr><td>Above S$1,000,000</td><td>24%</td></tr>
+</table>
+
+<h2>The reliefs this calculator includes</h2>
+<ul>
+<li><strong>Earned income relief</strong>: S$1,000 if you were below 55 on 31 Dec 2026, S$6,000 if 55 to 59, S$8,000 if 60 or older. It can't be more than your earned income.</li>
+<li><strong>CPF relief</strong>: the compulsory CPF you paid as an employee. For 2026, CPF applies to salary up to S$8,000 a month (the Ordinary Wage ceiling). It applies to bonuses up to S$102,000 minus the salary that already had CPF. We use the 2026 employee rates: 20% (age 55 and below), 18% (above 55 to 60), 12.5% (above 60 to 65), 7.5% (above 65 to 70) and 5% (above 70). The estimate treats your monthly salary as Ordinary Wages and your bonus as Additional Wages. Your IR8A or CPF statement has the exact figure.</li>
+<li><strong>Other reliefs</strong> you type in yourself.</li>
+<li><strong>The S$80,000 cap</strong>: all reliefs together are capped at S$80,000 a year.</li>
+</ul>
+<p class="note">Higher CPF rates for employees above 55 to 65 start on 1 Jan 2027. The S$8,000 ceiling stays the same. The new rates apply to 2027 pay, which is taxed in YA 2028, so they don't change this YA 2027 calculator.</p>
+
+<h2>Non-residents</h2>
+<p>If you are a foreigner who was in Singapore for less than 183 days in 2026, your employment income is taxed at a <strong>flat 15% or the resident rates, whichever gives more tax</strong>. Other income, such as rent or director's fees, is taxed at <strong>24%</strong>. Non-residents can't claim personal reliefs, so the calculator ignores CPF, reliefs and donations for them.
+If you worked in Singapore for 60 days or less in the year, your employment income is generally exempt. This exemption doesn't apply to company directors, public entertainers or professionals.
+IRAS also has concessions for foreigners whose stay spans two or three calendar years, so check its residency page if that's you.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>IRAS's rates page lists no Personal Income Tax Rebate for YA 2027 (checked 2 Dec 2026). YA 2025 had a 60% rebate capped at S$200. If a rebate is announced for YA 2027, it will lower your bill and we'll add it here.</li>
+<li>If your employer is in the Auto-Inclusion Scheme, IRAS fills in your salary and CPF relief for you.</li>
+<li>Not covered: self-employed or business income, employment expenses, foreign income, and carrying forward unused donation deductions.</li>
+</ul>
+<p class="note">Sources (IRAS): <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates" rel="nofollow">Individual income tax rates</a> (updated 27 Apr 2026),
+<a href="https://www.iras.gov.sg/taxes/individual-income-tax/employees/deductions-for-individuals/personal-reliefs-and-tax-rebates/earned-income-relief" rel="nofollow">Earned income relief</a> (7 Aug 2026),
+<a href="https://www.iras.gov.sg/taxes/individual-income-tax/employees/deductions-for-individuals/personal-reliefs-and-tax-rebates/central-provident-fund(cpf)-relief-for-employees" rel="nofollow">CPF relief for employees</a> (27 Oct 2026),
+<a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs" rel="nofollow">Tax reliefs and the S$80,000 cap</a> (14 Aug 2026),
+<a href="https://www.iras.gov.sg/taxes/other-taxes/charities/donations-tax-deductions" rel="nofollow">Donations and tax deductions</a> (31 Oct 2026),
+<a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/working-out-my-tax-residency" rel="nofollow">Working out my tax residency</a> (12 May 2026).
+CPF Board: <a href="https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay" rel="nofollow">How much CPF contributions to pay</a> (19 Oct 2026).
+Last checked: 2 Dec 2026. For planning only, not financial or tax advice.</p>
+</main>
+<footer><div class="wrap"><a href="../">All calculators</a> · Estimates only · Some links may be affiliate links; we may earn a small commission at no cost to you.</div></footer>
+<script>
+// YA 2027 = income earned in 2026. Rates: IRAS (resident rates from YA 2024), CPF Board 2026 rates. Checked 2026-12-02.
+const RELIEF_CAP=80000, OW_CEIL=8000, AW_TOTAL=102000, DON_X=2.5, NR_EMP=0.15, NR_OTHER=0.24;
+const BANDS=[[20000,0],[30000,.02],[40000,.035],[80000,.07],[120000,.115],[160000,.15],[200000,.18],[240000,.19],[280000,.195],[320000,.20],[500000,.22],[1000000,.23],[Infinity,.24]];
+const r2=n=>Math.round(n*100)/100;
+function progressive(ci){
+  let prev=0, tax=0, marginal=0; const rows=[];
+  for(const [top,r] of BANDS){
+    if(ci>prev){ const amt=Math.min(ci,top)-prev; rows.push({from:prev,amt,rate:r,tax:r2(amt*r)}); tax+=amt*r; }
+    if(ci<top){ marginal=r; break; }
+    prev=top;
+  }
+  return {tax:r2(tax), rows, marginal};
+}
+// Rate for the age band at 31 Dec 2026 (after any 2026 birthday): 55 and below 20%, above 55-60 18%, above 60-65 12.5%, above 65-70 7.5%, above 70 5%
+function cpfRate(age){ return age<55?.20 : age<60?.18 : age<65?.125 : age<70?.075 : .05; }
+// IRAS method: OW subject to CPF = min(salary, OW ceiling) x months; AW ceiling = 102,000 - OW subject; relief = (OW + AW subject) x employee rate
+function cpfRelief(sal,mths,bonus,rate,owCeil){
+  const ow=Math.min(sal,owCeil)*mths, aw=Math.min(bonus,Math.max(0,AW_TOTAL-ow));
+  return {ow, aw, cpf:r2(ow*rate+aw*rate)};
+}
+function eirFor(age){ return age<55?1000 : age<60?6000 : 8000; }
+function incomeTax(i){
+  const mths=Math.min(12,Math.max(0,Math.round(i.mths)));
+  const E=r2(i.sal*mths+i.bonus), O=i.other, total=r2(E+O);
+  if(i.res==="n"){
+    const flat=r2(E*NR_EMP), prog=progressive(E).tax, emp=Math.max(flat,prog), oth=r2(O*NR_OTHER), tax=r2(emp+oth);
+    return {res:"n", E, O, total, flat, prog, emp, oth, tax, eff: total>0 ? tax/total : 0};
+  }
+  const donDed=r2(i.don*DON_X), assess=Math.max(0,r2(total-donDed));
+  const eir=Math.min(eirFor(i.age),E);
+  let cpf=0, cpfLow=false;
+  if(i.cpfmode==="own") cpf=i.cpf;
+  else if(i.cpfmode==="auto"){ if(i.sal>750) cpf=cpfRelief(i.sal,mths,i.bonus,cpfRate(i.age),OW_CEIL).cpf; else if(i.sal>0) cpfLow=true; }
+  const rawRel=r2(eir+cpf+i.rel), rel=Math.min(rawRel,RELIEF_CAP);
+  const ci=Math.max(0,r2(assess-rel));
+  const p=progressive(ci);
+  return {res:"r", E, O, total, donDed, assess, eir, cpf, cpfLow, otherRel:i.rel, rawRel, rel, capped: rawRel>RELIEF_CAP,
+    ci, tax:p.tax, rows:p.rows, marginal:p.marginal, eff: total>0 ? p.tax/total : 0, donExcess: donDed>total};
+}
+if(typeof document!=="undefined"){
+  const $=id=>document.getElementById(id), v=id=>Math.max(0,+$(id).value||0);
+  const money=n=>"S$"+n.toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const pct=n=>+(n*100).toFixed(2)+"%";
+  const syncCpf=()=>{ $("cpf").disabled=$("cpfmode").value!=="own"; };
+  function calc(){
+    const age=Math.round(v("age")), mode=$("cpfmode").value;
+    const r=incomeTax({res:$("res").value, age, sal:v("sal"), mths:v("mths"), bonus:v("bonus"), other:v("other"),
+      cpfmode:mode, cpf:v("cpf"), rel:v("rel"), don:v("don")});
+    let h;
+    if(r.res==="n"){
+      h=`<table class="res">
+       <tr><td>Employment income (salary × months + bonus)</td><td>${money(r.E)}</td></tr>
+       <tr><td>Tax at flat 15%</td><td>${money(r.flat)}</td></tr>
+       <tr><td>Tax at resident rates (no reliefs)</td><td>${money(r.prog)}</td></tr>
+       <tr><td>Tax on employment income (the higher of the two)</td><td>${money(r.emp)}</td></tr>
+       ${r.O>0?`<tr><td>Other income ${money(r.O)} × 24%</td><td>${money(r.oth)}</td></tr>`:""}
+       <tr class="big"><td>Estimated income tax (YA 2027)</td><td>${money(r.tax)}</td></tr>
+       <tr><td>Effective tax rate (tax ÷ total income)</td><td>${pct(r.eff)}</td></tr></table>
+       <p class="note">Non-residents can't claim reliefs, so CPF, other reliefs and donations are not used.</p>`;
+    } else {
+      const cpfLabel= mode==="auto"?"CPF relief (estimated)" : mode==="own"?"CPF relief (your figure)" : "CPF relief (no CPF)";
+      h=`<table class="res">
+       <tr><td>Employment income (salary × months + bonus)</td><td>${money(r.E)}</td></tr>
+       ${r.O>0?`<tr><td>Other taxable income</td><td>${money(r.O)}</td></tr>`:""}
+       ${r.donDed>0?`<tr><td>Less donations (2.5 × what you gave)</td><td>− ${money(r.donDed)}</td></tr>`:""}
+       <tr><td>Assessable income</td><td>${money(r.assess)}</td></tr>
+       <tr><td>Earned income relief</td><td>− ${money(r.eir)}</td></tr>
+       <tr><td>${cpfLabel}</td><td>− ${money(r.cpf)}</td></tr>
+       ${r.otherRel>0?`<tr><td>Other reliefs</td><td>− ${money(r.otherRel)}</td></tr>`:""}
+       ${r.capped?`<tr><td>Reliefs capped at S$80,000 (you have ${money(r.rawRel)})</td><td>+ ${money(r.rawRel-r.rel)}</td></tr>`:""}
+       <tr><td>Chargeable income</td><td>${money(r.ci)}</td></tr>
+       <tr class="big"><td>Estimated income tax (YA 2027)</td><td>${money(r.tax)}</td></tr>
+       <tr><td>Effective tax rate (tax ÷ total income)</td><td>${pct(r.eff)}</td></tr>
+       <tr><td>Tax rate on your next dollar of income</td><td>${pct(r.marginal)}</td></tr>
+       <tr><td>To set aside each month for this bill</td><td>${money(r2(r.tax/12))}</td></tr></table>`;
+      if(r.rows.length) h+=`<p class="note"><strong>How it adds up:</strong> `+r.rows.map(x=>`${money(x.amt)} at ${pct(x.rate)} = ${money(x.tax)}`).join("; ")+`.</p>`;
+      if(r.cpfLow) h+=`<p class="warn">CPF uses lower rates when monthly pay is S$750 or less, so we haven't estimated it. Choose "I'll type my own CPF amount" and use the figure on your IR8A or CPF statement.</p>`;
+      if(mode==="auto" && r.cpf>0 && [55,60,65,70].includes(age)) h+=`<p class="warn">You turned ${age} in 2026, so your CPF rate dropped during the year. We used the lower rate that applies after your birthday, which may slightly overstate your tax. For an exact figure, type in the CPF amount from your IR8A.</p>`;
+      if(r.donExcess) h+=`<p class="warn">Your donation deduction is more than your income. IRAS lets you carry forward unused donation deductions for up to 5 years.</p>`;
+    }
+    $("out").innerHTML=h;
+  }
+  $("cpfmode").addEventListener("change",syncCpf); syncCpf();
+  $("go").addEventListener("click",calc); calc();
+}
+if(typeof module!=="undefined") module.exports={incomeTax,progressive,cpfRelief,cpfRate,eirFor};
+</script>
+</body>
+</html>
