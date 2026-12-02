@@ -37,7 +37,9 @@
     <div><label for="local">Local costs after arrival (S$) — declaring agent, delivery</label><input id="local" type="number" min="0" step="0.01" value="60"></div>
     <div><label for="qty">Number of units</label><input id="qty" type="number" min="1" step="1" value="100"></div>
   </div>
-  <label><input id="vendor" type="checkbox" style="width:auto"> The overseas seller already charged Singapore GST at checkout (GST-registered overseas vendor)</label>
+  <label><input id="vendor" type="checkbox" style="width:auto"> The overseas seller already charged Singapore GST at checkout (GST-registered seller, each item S$400 or less, sent by air or post)</label>
+  <p class="note">The S$400 test for GST at checkout is per item (the item price, not counting shipping), not per parcel, so tick this even if the parcel totals more than S$400. If you tick it, enter the prices you paid including that GST.
+  If the same parcel also has an item over S$400, this calculator can't estimate it: the official pages we checked don't say how GST at import is worked out for a mixed parcel. Ask the seller or your courier.</p>
   <button id="go" type="button">Calculate</button>
   <div id="out" aria-live="polite"></div>
 </div>
@@ -52,7 +54,10 @@ motor vehicles, and petroleum products/biodiesel blends.</p>
 <h2>The S$400 relief</h2>
 <p>Goods arriving by <strong>air or post</strong> with a CIF value of <strong>S$400 or less</strong> are generally GST-free at the border
 (not for liquor or tobacco). Above S$400, GST is due on the <em>whole</em> value. There is no relief for sea or land imports.
-If an overseas seller is GST-registered, they charge GST at checkout on low-value goods instead.</p>
+This relief test uses the total CIF value of the parcel.</p>
+<p>If the overseas seller or marketplace is GST-registered, it charges 9% GST at checkout on each item of S$400 or less
+(the item price, not counting shipping) sent by air or post. That GST is <strong>not charged again at import, even if the parcel
+totals more than S$400</strong>, because this test is per item, not per parcel.</p>
 <h2>Good to know</h2>
 <ul>
 <li>Businesses need a UEN, an activated Customs account and a permit (filed via TradeNet or a declaring agent) for most imports.</li>
@@ -61,8 +66,9 @@ If an overseas seller is GST-registered, they charge GST at checkout on low-valu
 </ul>
 <p class="note">Sources: IRAS <a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/claiming-gst-(input-tax)/importing-of-goods" rel="nofollow">Importing of goods</a>,
 IRAS <a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/consumers/consumers-importing-goods-into-singapore" rel="nofollow">Consumers importing goods</a>,
+IRAS <a href="https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/consumers/gst-on-imported-low-value-goods" rel="nofollow">Purchasing imported low-value goods</a>,
 Singapore Customs <a href="https://www.customs.gov.sg/personal-shipment/buying-from-overseas/gst-on-low-value-goods/" rel="nofollow">GST on low-value goods</a> and
-<a href="https://customs.gov.sg/businesses/new-traders-and-registration-services/overview" rel="nofollow">new traders overview</a>. Last checked: 1 Dec 2026. Estimate only, not tax advice.</p>
+<a href="https://customs.gov.sg/businesses/new-traders-and-registration-services/overview" rel="nofollow">new traders overview</a>. Last checked: 1 Dec 2026. For planning only, not financial or tax advice.</p>
 </main>
 <footer><div class="wrap"><a href="../">All calculators</a> · Estimates only · Some links may be affiliate links; we may earn a small commission at no cost to you.</div></footer>
 <script>
@@ -73,7 +79,7 @@ function landed({cost,fx,freight,ins,mode,type,duty,comm,local,qty,vendor}){
   const goods=cost*fx, cif=goods+freight+ins;
   const d= type==="dutiable" ? duty : 0;
   let gst=0, reason;
-  if(vendor && type!=="dutiable" && cif<=RELIEF){ reason="GST already charged by the overseas seller at checkout"; }
+  if(vendor && mode==="air" && type!=="dutiable"){ reason="GST already charged by the overseas seller at checkout; not charged again at import, even if the parcel totals over S$400"; }
   else if(mode==="air" && type!=="dutiable" && cif<=RELIEF){ reason="Air/post import with CIF ≤ S$400 — GST relief applies"; }
   else { gst=GST*(cif+d+comm); reason="9% GST on CIF + duty + charges"; }
   const total=cif+d+comm+gst+local;
@@ -89,7 +95,8 @@ function calc(){
    <tr><td>Import GST <span class="note">(${r.reason})</span></td><td>${money(r.gst)}</td></tr>
    <tr class="big"><td>Total landed cost</td><td>${money(r.total)}</td></tr>
    <tr><td>Landed cost per unit</td><td>${money(r.unit)}</td></tr></table>
-   ${$("type").value==="normal"&&v("duty")>0?'<p class="warn">Duty is ignored for non-dutiable goods.</p>':''}`;
+   ${$("type").value==="normal"&&v("duty")>0?'<p class="warn">Duty is ignored for non-dutiable goods.</p>':''}
+   ${$("vendor").checked&&$("mode").value==="sea"?'<p class="warn">GST at checkout under the low-value goods rule only covers goods sent by air or post. For sea or land, GST is charged at import, so it is shown here.</p>':''}`;
 }
 $("go").addEventListener("click",calc); calc();
 if(typeof module!=="undefined") module.exports={landed};

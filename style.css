@@ -29,3 +29,6 @@ ul.tools a{display:block;padding:14px 16px;border:1px solid var(--line);border-r
 ul.tools a strong{color:var(--brand)}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0;font-size:.85rem;color:var(--muted)}
 a{color:var(--brand)}
+/* Links not live yet: deploy-sites.ps1 writes href="#" until config.json has the URL. Exact match only, so in-page anchors like href="#rates" are untouched. */
+.cta:has(a[href="#"]){display:none}
+a[href="#"]{pointer-events:none;color:inherit;font-weight:inherit;text-decoration:none;cursor:default}
